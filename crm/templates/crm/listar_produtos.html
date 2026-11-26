@@ -6,9 +6,10 @@
     <title>Listar Produtos</title>
 </head>
 <body>
+    <a href="{% url 'criar_produto' %}">Criar produto</a>
     {% for produto in produtos %}
         <div>
-            <h1>{{produto.nome}}</h1>
+            <h1>{{produto.nome}} <a href="{% url 'editar_produto' produto.pk %}">Editar</a> <a href="{% url 'remover_produto' produto.pk %}">Remover</a></h1>
             <h2>{{produto.quantidade}}</h2>
             <h2>{{produto.preco}}</h2>
         </div>

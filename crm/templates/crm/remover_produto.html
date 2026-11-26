@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remover Produto</title>
+</head>
+<body>
+    <h1>Tem certeza que deseja remover: {{produto.nome}}</h1>
+    <form action="{% url 'remover_produto' produto.pk %}" method='POST'>
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Confirmar</button>
+        <a href="{% url 'listar_produtos' %}">Cancelar</a>
+    </form>
+</body>
+</html>

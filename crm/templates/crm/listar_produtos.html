@@ -1,20 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listar Produtos</title>
-</head>
-<body>
-    <a href="{% url 'criar_produto' %}">Criar produto</a>
+{% extends 'crm/base.html' %}
+
+{% block titulo %}Listar Produtos{% endblock %}
+
+{% block conteudo %}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Produtos</h1>
+    <a href="{% url 'criar_produto' %}" class="btn btn-success">+ Adicionar produto</a>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
     {% for produto in produtos %}
-        <div>
-            <h1>{{produto.nome}} <a href="{% url 'editar_produto' produto.pk %}">Editar</a> <a href="{% url 'remover_produto' produto.pk %}">Remover</a></h1>
-            <h2>{{produto.quantidade}}</h2>
-            <h2>{{produto.preco}}</h2>
+        <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if produto.foto %}
+            <img src="{{ produto.foto.url }}" class="card-img-top object-fit-cover"
+                    height="180" alt="{{ produto.nome }}">
+            {% else %}
+            <div class="card-img-top bg-secondary-subtle d-flex align-items-center justify-content-center"
+                    style="height: 180px;">
+                <span class="text-secondary">Sem foto</span>
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+            <h2 class="card-title h5">{{ produto.nome }}</h2>
+            <p class="fs-4 fw-bold text-success mb-1">R$ {{ produto.preco }}</p>
+            <p class="text-secondary mb-0">Estoque: {{ produto.quantidade }}</p>
+            </div>
+
+            <div class="card-footer bg-transparent d-flex gap-2">
+            <a href="{% url 'editar_produto' produto.pk %}" class="btn btn-outline-primary btn-sm">Editar</a>
+            <a href="{% url 'remover_produto' produto.pk %}" class="btn btn-outline-danger btn-sm">Remover</a>
+            </div>
+        </div>
         </div>
     {% empty %}
-        <h1>Nao ha produtos!</h1>
+        <div class="col-12">
+        <div class="alert alert-info w-100">Não há produtos!</div>
+        </div>
     {% endfor %}
-</body>
-</html>
+</div>
+{% endblock %}

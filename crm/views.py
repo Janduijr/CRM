@@ -14,24 +14,14 @@ def Lista_produtos(request):
     }
     return render(request, 'crm/listar_produtos.html', context)
 
-def Criar_produto(request):
-    if request.method == 'POST':
-        form  = ProdutoForms(request.POST)
-        if form.is_valid():
-            form.save()
-            return HttpResponseRedirect(reverse('listar_produtos'))
+def Manipular_produto(request, pk=None):
+    if pk:
+        produto = Produto.objects.get(pk=pk)
     else:
-        form = ProdutoForms()
+        produto = None
         
-    context = {
-        'form': form
-    }
-    return render(request, 'crm/criar_produto.html', context)
-
-def Editar_produto(request, pk):
-    produto = Produto.objects.get(pk=pk)
     if request.method == 'POST':
-        form = ProdutoForms(request.POST, instance=produto)
+        form = ProdutoForms(request.POST, request.FILES, instance=produto)
         if form.is_valid():
             form.save()
             return HttpResponseRedirect(reverse('listar_produtos'))
@@ -42,7 +32,7 @@ def Editar_produto(request, pk):
         'form': form,
         'produto': produto,
     }        
-    return render(request, 'crm/editar_produto.html', context)
+    return render(request, 'crm/manipular_produto.html', context)
 
 def Remover_produto(request, pk):
     produto = Produto.objects.get(pk=pk)

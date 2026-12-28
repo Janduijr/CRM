@@ -3,6 +3,7 @@ from django.db import models
 # Create your models here.
 
 class Produto(models.Model):
+    foto = models.ImageField(upload_to='crm/', blank=True)
     nome = models.CharField(max_length=50)
     descricao = models.CharField(max_length=200)
     preco = models.DecimalField(max_digits=10, decimal_places=2)

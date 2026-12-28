@@ -1,0 +1,23 @@
+{% extends 'crm/base.html' %}
+
+{% block titulo %}{% if produto %}Editar{% else %}Criar{% endif %} Produto{% endblock %}
+
+{% block conteudo %}
+<div class="container py-4" style="max-width: 600px;">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="h4 mb-3">{% if produto %}Editar{% else %}Novo{% endif %} produto</h1>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">Salvar</button>
+          <a href="{% url 'listar_produtos' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

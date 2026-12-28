@@ -22,7 +22,7 @@ CRM web feito com Django, desenvolvido como projeto de estudo de back-end. Está
 1. Clone o repositório e entre na pasta:
 
    ```bash
-   git clone URL_DO_REPOSITORIO
+   git clone https://github.com/Janduijr/CRM/tree/main
    cd NOME_DA_PASTA
    ```
 

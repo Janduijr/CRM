@@ -1,0 +1,35 @@
+{% extends 'crm/base.html' %}
+
+{% block titulo %}{{ produto.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="container py-4" style="max-width: 800px;">
+  <a href="{% url 'listar_produtos' %}" class="btn btn-link text-secondary text-decoration-none px-0 mb-3">← Voltar</a>
+
+  <div class="card shadow-sm">
+    <div class="row g-0">
+      <div class="col-md-5 d-flex align-items-center justify-content-center p-3">
+        {% if produto.foto %}
+          <img src="{{ produto.foto.url }}" alt="{{ produto.nome }}" class="img-fluid rounded">
+        {% else %}
+          <span class="text-secondary">Sem foto</span>
+        {% endif %}
+      </div>
+
+      <div class="col-md-7">
+        <div class="card-body">
+          <h1 class="h3">{{ produto.nome }}</h1>
+          <p class="fs-3 fw-bold text-success">R$ {{ produto.preco }}</p>
+          <p class="text-secondary">{{ produto.descricao }}</p>
+          <p>Estoque: <strong>{{ produto.quantidade }}</strong></p>
+
+          <div class="d-flex gap-2">
+            <a href="{% url 'editar_produto' produto.pk %}" class="btn btn-outline-primary">Editar</a>
+            <a href="{% url 'remover_produto' produto.pk %}" class="btn btn-outline-danger">Remover</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

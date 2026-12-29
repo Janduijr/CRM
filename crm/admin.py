@@ -4,7 +4,7 @@ from .models import Venda, Produto
 
 @admin.register(Venda)
 class VendaAdmin(admin.ModelAdmin):
-    list_display = ['produto', 'quantidade', 'valor_total', 'data']
+    list_display = ['id', 'vendedor', 'data', 'valor_total']
 
 @admin.register(Produto)
 class ProdutoAdmin(admin.ModelAdmin):

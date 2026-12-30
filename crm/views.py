@@ -1,5 +1,4 @@
-from math import prod
-from .forms import ItemVendaForm, ItemVendaFormSet
+from .forms import ItemVendaFormSet
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Produto, Venda
 from .forms import ProdutoForms
@@ -8,7 +7,8 @@ from django.urls import reverse
 from django.db import transaction
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-
+from django.db.models import Sum
+from django.utils import timezone
 
 # Create your views here.
 
@@ -23,7 +23,7 @@ def Lista_produtos(request):
 @login_required
 def Manipular_produto(request, pk=None):
     if pk:
-        produto = Produto.objects.get(pk=pk)
+        produto = get_object_or_404(Produto, pk=pk)
     else:
         produto = None
         
@@ -43,7 +43,7 @@ def Manipular_produto(request, pk=None):
 
 @login_required
 def Remover_produto(request, pk):
-    produto = Produto.objects.get(pk=pk)
+    produto = get_object_or_404(Produto, pk=pk)
     
     if request.method == 'POST':
         produto.delete()
@@ -89,3 +89,28 @@ def Produto_Detalhes(request, pk):
         'produto':produto
     }
     return render(request, 'crm/detalhes_produtos.html', context)
+
+@login_required
+def Resumo_ganhos(request):
+    vendas = Venda.objects.filter(status='confirmado').order_by('data')
+    ganho_total = vendas.aggregate(total=Sum('valor_total', default=0))['total']
+    vendas_mes = vendas.filter(data__year=timezone.now().year, data__month=timezone.now().month)
+    ganho_mes = vendas_mes.aggregate(total=Sum('valor_total', default=0))['total']
+    context = {
+        'vendas':vendas,
+        'ganho_total':ganho_total,
+        'ganho_mes': ganho_mes
+    }
+    return render(request, 'crm/resumo_ganhos.html', context)
+
+def Remover_venda(request, pk):
+    venda = get_object_or_404(Venda, pk=pk)
+    
+    if request.method == 'POST':
+        venda.status = 'cancelado'
+        venda.save()
+        return redirect('ganhos')
+    context = {
+        'venda':venda
+    }
+    return render(request, 'crm/remover_venda.html', context)

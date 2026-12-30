@@ -20,6 +20,7 @@ class Venda(models.Model):
     data = models.DateTimeField(auto_now_add=True)
     vendedor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     valor_total = models.DecimalField(max_digits=10, decimal_places=2, editable=False, default=0)
+    status = models.CharField(choices=[('cancelado','cancelado'),('confirmado','confirmado')], default='confirmado')
 
     def calcular_total(self):
         self.valor_total = self.itens.aggregate(total=Sum('valor_subtotal', default=0))['total']
